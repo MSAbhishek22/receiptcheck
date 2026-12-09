@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReceiptCheck — every claim, checked against its source</title>
+<meta name="description" content="Paste a claim and its source. ReceiptCheck extracts checkable claims and marks each supported, distorted, or not found — with the receipt.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">✓</span> ReceiptCheck</div>
+  <div class="tag">Silicon Valley Buildathon prototype</div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">CLAIMS WITH RECEIPTS</p>
+  <h1>AI summaries sound sure.<br>ReceiptCheck shows the proof.</h1>
+  <p class="sub">Paste a claim — an AI answer, a post, a pitch — and the source it claims to come from.
+  ReceiptCheck pulls out the checkable claims and marks each one <strong>supported</strong>,
+  <strong>distorted</strong>, or <strong>not found</strong>, quoting the exact source sentence as the receipt.</p>
+  <div class="pills">
+    <span>Runs in your browser</span><span>No API key</span><span>Deterministic — same input, same verdict</span>
+  </div>
+</section>
+
+<main>
+  <section class="panel" aria-labelledby="input-h">
+    <h2 id="input-h">1 · Paste the claim and its source</h2>
+    <div class="samples">
+      <span>Try a sample:</span>
+      <button type="button" data-sample="mixed">Mixed bag</button>
+      <button type="button" data-sample="clean">Clean summary</button>
+      <button type="button" data-sample="inflated">Inflated pitch</button>
+    </div>
+    <div class="grid">
+      <label>Claim text
+        <textarea id="claim" rows="9" placeholder="Paste the claim, summary, or post here. One claim per sentence works best."></textarea>
+      </label>
+      <label>Source text
+        <textarea id="source" rows="9" placeholder="Paste the source the claim is supposed to come from — article, report, transcript."></textarea>
+      </label>
+    </div>
+    <div class="actions">
+      <button type="button" id="run" class="primary">Check claims</button>
+      <button type="button" id="clear">Clear</button>
+      <span id="hint" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="results-panel" aria-labelledby="results-h" hidden>
+    <h2 id="results-h">2 · Verdicts, with receipts</h2>
+    <div class="summary" id="summary"></div>
+    <div id="results"></div>
+    <div class="actions">
+      <button type="button" id="copy">Copy report (Markdown)</button>
+      <span id="copy-hint" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel how">
+    <h2>How it decides</h2>
+    <ol>
+      <li><strong>Extract</strong> — sentences with numbers, names, or events become checkable claims.</li>
+      <li><strong>Match</strong> — each claim is matched to its closest source sentence by key-term overlap.</li>
+      <li><strong>Interrogate</strong> — numbers, names, and negations in the claim must survive in that sentence.</li>
+      <li><strong>Verdict</strong> — supported, distorted (topic right, detail wrong), or not found in the source.</li>
+    </ol>
+    <p class="limits"><strong>Honest limits:</strong> this is deterministic term/number matching, not understanding.
+    Paraphrases with different words can be marked not found; a claim can match words and still mislead.
+    It checks a claim against <em>the source you paste</em> — it cannot tell you whether that source itself is true.</p>
+  </section>
+</main>
+
+<footer>
+  ReceiptCheck — fresh prototype built for the Silicon Valley Buildathon (Dec 2026).
+  Reuses claim-checking ideas from the author’s earlier StaleCheck/Verity work, disclosed in the README.
+  Nothing you paste leaves your browser.
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
