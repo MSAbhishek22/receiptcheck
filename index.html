@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReceiptCheck — every claim, checked against its source</title>
 <meta name="description" content="Paste a claim and its source. ReceiptCheck extracts checkable claims and marks each supported, distorted, or not found — with the receipt.">
-<link rel="stylesheet" href="styles.css?v=3d2">
+<link rel="stylesheet" href="styles.css?v=noir1">
 </head>
 <body>
 <header class="top">
@@ -14,8 +14,8 @@
 </header>
 
 <section class="hero">
-  <p class="eyebrow">CLAIMS WITH RECEIPTS</p>
-  <h1>AI summaries sound sure.<br>ReceiptCheck shows the proof.</h1>
+  <p class="eyebrow">[ Case file · Claims with receipts ]</p>
+  <h1>AI summaries sound sure.<br>ReceiptCheck shows the <span class="u">proof</span>.</h1>
   <p class="sub">Paste a claim — an AI answer, a post, a pitch — and the source it claims to come from.
   ReceiptCheck pulls out the checkable claims and marks each one <strong>supported</strong>,
   <strong>distorted</strong>, or <strong>not found</strong>, quoting the exact source sentence as the receipt.</p>
@@ -26,7 +26,7 @@
 
 <main>
   <section class="panel scene-panel" aria-labelledby="scene-h">
-    <h2 id="scene-h">Claim survival, in 3D</h2>
+    <h2 id="scene-h"><span class="no">[ Exhibit A · Evidence board ]</span>Claim survival, in 3D</h2>
     <canvas id="scene" role="img" aria-label="3D scene: each claim is a coloured node, height shows its key-term match score, linked to the source sentence it matched"></canvas>
     <div class="scene-legend" aria-hidden="true">
       <span><i class="dot ok"></i>Supported</span>
@@ -39,7 +39,7 @@
   </section>
 
   <section class="panel" aria-labelledby="input-h">
-    <h2 id="input-h">1 · Paste the claim and its source</h2>
+    <h2 id="input-h"><span class="no">Step 1 · Evidence in</span>Paste the claim and its source</h2>
     <div class="samples">
       <span>Try a sample:</span>
       <button type="button" data-sample="mixed">Mixed bag</button>
@@ -62,7 +62,7 @@
   </section>
 
   <section class="panel" id="results-panel" aria-labelledby="results-h" hidden>
-    <h2 id="results-h">2 · Verdicts, with receipts</h2>
+    <h2 id="results-h"><span class="no">Step 2 · Findings</span>Verdicts, with receipts</h2>
     <div class="summary" id="summary"></div>
     <div id="results"></div>
     <div class="actions">
@@ -72,7 +72,7 @@
   </section>
 
   <section class="panel how">
-    <h2>How it decides</h2>
+    <h2><span class="no">Method · On the record</span>How it decides</h2>
     <ol>
       <li><strong>Extract</strong> — sentences with numbers, names, or events become checkable claims.</li>
       <li><strong>Match</strong> — each claim is matched to its closest source sentence by key-term overlap.</li>
@@ -92,8 +92,8 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
-<script src="logic.js?v=3d2"></script>
-<script src="scene3d.js?v=3d2"></script>
-<script src="app.js?v=3d2"></script>
+<script src="logic.js?v=noir1"></script>
+<script src="scene3d.js?v=noir1"></script>
+<script src="app.js?v=noir1"></script>
 </body>
 </html>

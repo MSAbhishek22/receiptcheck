@@ -21,16 +21,20 @@
   camera.position.set(0, 4.6, 9.5);
   camera.lookAt(0, 0.9, 0);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-  var sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  scene.fog = new THREE.Fog(0x171410, 11, 22);
+  scene.add(new THREE.AmbientLight(0xf3ecdc, 0.45));
+  var sun = new THREE.DirectionalLight(0xffe6bd, 1.0);
   sun.position.set(4, 8, 6);
   scene.add(sun);
+  var rim = new THREE.DirectionalLight(0x9fb4d8, 0.55);
+  rim.position.set(-6, 3, -6);
+  scene.add(rim);
 
-  var ground = new THREE.GridHelper(11, 11, 0xcbbfa5, 0xe3ddd0);
+  var ground = new THREE.GridHelper(11, 11, 0x6b5f49, 0x38312a);
   ground.position.y = 0;
   scene.add(ground);
 
-  var COLOURS = { Supported: 0x137547, Distorted: 0xd98a00, 'Not found': 0xa4262c };
+  var COLOURS = { Supported: 0x2fae62, Distorted: 0xe09a1f, 'Not found': 0xe0453a };
   var group = new THREE.Group();
   scene.add(group);
   var claimNodes = [];
@@ -44,7 +48,7 @@
     if (g.roundRect) g.roundRect(14, 8, 100, 48, 14); else g.rect(14, 8, 100, 48);
     g.fill();
     g.fillStyle = '#fff';
-    g.font = 'bold 30px system-ui, sans-serif';
+    g.font = 'bold 28px ui-monospace, Menlo, monospace';
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(text, 64, 34);
     var tex = new THREE.CanvasTexture(c);
@@ -89,11 +93,11 @@
       sourcePos[s] = new THREE.Vector3(x, y, -2.1);
       var box = new THREE.Mesh(
         new THREE.BoxGeometry(0.62, 0.62, 0.62),
-        new THREE.MeshStandardMaterial({ color: 0x5b6b7c, roughness: 0.55 })
+        new THREE.MeshStandardMaterial({ color: 0x8d8271, roughness: 0.7, emissive: 0x2a251c })
       );
       box.position.copy(sourcePos[s]);
       group.add(box);
-      var lab = labelSprite('S' + (i + 1), '#5b6b7c');
+      var lab = labelSprite('S' + (i + 1), '#3a342a');
       lab.position.set(x, y + 0.62, -2.1);
       group.add(lab);
     });
@@ -103,10 +107,22 @@
       // Height encodes the real key-term match score (0–100%).
       var y = 0.35 + (r.score / 100) * 2.6;
       var pos = new THREE.Vector3(x, y, 2.1);
+      var col = COLOURS[r.verdict] || 0x888888;
       var sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(0.34, 28, 20),
-        new THREE.MeshStandardMaterial({ color: COLOURS[r.verdict] || 0x888888, roughness: 0.35 })
+        new THREE.SphereGeometry(0.34, 32, 24),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.25, emissive: col, emissiveIntensity: 0.55 })
       );
+      var haloC = document.createElement('canvas'); haloC.width = haloC.height = 128;
+      var hg = haloC.getContext('2d');
+      var grad = hg.createRadialGradient(64, 64, 4, 64, 64, 64);
+      var hex = '#' + col.toString(16).padStart(6, '0');
+      grad.addColorStop(0, hex + 'cc'); grad.addColorStop(0.4, hex + '44'); grad.addColorStop(1, hex + '00');
+      hg.fillStyle = grad; hg.fillRect(0, 0, 128, 128);
+      var halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(haloC), transparent: true,
+        blending: THREE.AdditiveBlending, depthWrite: false }));
+      halo.scale.set(1.9, 1.9, 1);
+      sphere.add(halo);
       sphere.position.copy(pos);
       sphere.userData.baseY = y;
       sphere.userData.phase = i * 0.9;
@@ -121,10 +137,13 @@
       var stemGeo = new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(x, 0, 2.1), new THREE.Vector3(x, y, 2.1)
       ]);
-      group.add(new THREE.Line(stemGeo, new THREE.LineBasicMaterial({ color: 0xb9ac93, transparent: true, opacity: 0.7 })));
+      group.add(new THREE.Line(stemGeo, new THREE.LineBasicMaterial({ color: 0x8d8271, transparent: true, opacity: 0.55 })));
 
       if (r.receipt && sourcePos[r.receipt]) {
-        var linkGeo = new THREE.BufferGeometry().setFromPoints([pos, sourcePos[r.receipt]]);
+        var mid = pos.clone().add(sourcePos[r.receipt]).multiplyScalar(0.5);
+        mid.y += 0.85; // string sagging over the evidence board
+        var curve = new THREE.QuadraticBezierCurve3(pos, mid, sourcePos[r.receipt]);
+        var linkGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(28));
         group.add(new THREE.Line(linkGeo, new THREE.LineBasicMaterial({
           color: COLOURS[r.verdict] || 0x888888, transparent: true, opacity: 0.85
         })));
