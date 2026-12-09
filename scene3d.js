@@ -172,5 +172,33 @@
   }
   requestAnimationFrame(frame);
 
-  window.ReceiptScene = { update: update };
+  var updated = false;
+  window.ReceiptScene = {
+    update: function (report) { updated = true; update(report); }
+  };
+
+  // Self-driving fallback: app.js normally preloads the Mixed bag sample and
+  // calls ReceiptScene.update() on load. If a stale/cached app.js (without
+  // that hook) is ever served alongside this scene, the canvas would sit on
+  // an empty grid with a stuck "Loading…" caption. So if no update arrives
+  // shortly after load, populate the scene ourselves from the textareas, or
+  // from the same Mixed bag sample app.js preloads.
+  setTimeout(function () {
+    if (updated || !window.ReceiptCheck) return;
+    var claimEl = document.getElementById('claim');
+    var sourceEl = document.getElementById('source');
+    var claim = claimEl && claimEl.value.trim();
+    var source = sourceEl && sourceEl.value.trim();
+    if (!claim || !source) {
+      claim = 'The city council approved 40 new electric buses for the northern routes. ' +
+        'The transport department said the buses will cut diesel use by 60 percent in the first year. ' +
+        'Mayor Rao announced free rides for students on all city buses from January.';
+      source = 'On Tuesday the city council approved 40 new electric buses for the northern routes, officials confirmed. ' +
+        'The transport department said the electric buses will cut diesel use by 25 percent in the first year. ' +
+        'The council also discussed a proposal for student concessions, but no decision was announced.';
+      if (claimEl) claimEl.value = claim;
+      if (sourceEl) sourceEl.value = source;
+    }
+    update(window.ReceiptCheck.check(claim, source));
+  }, 800);
 })();
