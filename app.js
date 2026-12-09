@@ -49,7 +49,7 @@ document.querySelectorAll('[data-sample]').forEach(btn => {
     const s = SAMPLES[btn.dataset.sample];
     $('claim').value = s.claim;
     $('source').value = s.source;
-    $('hint').textContent = 'Sample loaded — press Check claims.';
+    runCheck(false);
   });
 });
 
@@ -59,9 +59,12 @@ $('clear').addEventListener('click', () => {
   $('results-panel').hidden = true;
   $('hint').textContent = '';
   lastReport = null;
+  if (window.ReceiptScene) window.ReceiptScene.update(null);
 });
 
-$('run').addEventListener('click', () => {
+$('run').addEventListener('click', () => runCheck(true));
+
+function runCheck(scroll) {
   const claim = $('claim').value.trim();
   const source = $('source').value.trim();
   if (!claim || !source) {
@@ -95,8 +98,9 @@ $('run').addEventListener('click', () => {
   ).join('');
 
   $('results-panel').hidden = false;
-  $('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
+  if (window.ReceiptScene) window.ReceiptScene.update(report);
+  if (scroll) $('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 $('copy').addEventListener('click', async () => {
   if (!lastReport) return;
@@ -107,3 +111,9 @@ $('copy').addEventListener('click', async () => {
     $('copy-hint').textContent = 'Copy failed in this browser — select the results manually.';
   }
 });
+
+// Preload the Mixed bag sample so the first screen shows the 3D scene
+// populated with real verdict data.
+$('claim').value = SAMPLES.mixed.claim;
+$('source').value = SAMPLES.mixed.source;
+runCheck(false);

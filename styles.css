@@ -45,6 +45,14 @@ textarea{font-family:inherit;font-size:15px;line-height:1.5;border:1px solid var
 .receipt{margin:0;padding:10px 14px;background:var(--paper);border-radius:8px;font-style:italic;color:#33414f}
 .receipt::before{content:"Receipt — ";font-style:normal;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .meta{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);margin-top:10px}
+.scene-panel{padding-bottom:16px}
+#scene{display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#fffdf8,#f3eee1)}
+.scene-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-family:system-ui,sans-serif;font-size:13px;color:#33414f}
+.scene-legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.scene-legend .dot.ok{background:var(--ok)} .scene-legend .dot.warn{background:#d98a00}
+.scene-legend .dot.bad{background:var(--bad)} .scene-legend .dot.src{background:#5b6b7c;border-radius:3px}
+.legend-note{color:var(--muted)}
+.scene-caption{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin:8px 0 0}
 .how ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}
 .limits{color:#3c4a59;margin:0}
 footer{max-width:920px;margin:0 auto;padding:0 28px 44px;color:var(--muted);font-size:13px;font-family:system-ui,sans-serif}

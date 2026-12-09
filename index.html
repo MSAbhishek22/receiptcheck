@@ -25,6 +25,19 @@
 </section>
 
 <main>
+  <section class="panel scene-panel" aria-labelledby="scene-h">
+    <h2 id="scene-h">Claim survival, in 3D</h2>
+    <canvas id="scene" role="img" aria-label="3D scene: each claim is a coloured node, height shows its key-term match score, linked to the source sentence it matched"></canvas>
+    <div class="scene-legend" aria-hidden="true">
+      <span><i class="dot ok"></i>Supported</span>
+      <span><i class="dot warn"></i>Distorted</span>
+      <span><i class="dot bad"></i>Not found</span>
+      <span><i class="dot src"></i>Source sentence</span>
+      <span class="legend-note">Node height = key-term match %</span>
+    </div>
+    <p id="scene-caption" class="scene-caption" role="status">Loading the Mixed bag sample…</p>
+  </section>
+
   <section class="panel" aria-labelledby="input-h">
     <h2 id="input-h">1 · Paste the claim and its source</h2>
     <div class="samples">
@@ -78,7 +91,9 @@
   Nothing you paste leaves your browser.
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
 <script src="logic.js"></script>
+<script src="scene3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
